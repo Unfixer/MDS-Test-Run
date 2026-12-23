@@ -1,6 +1,6 @@
 # to get real pharma data into here
 # first e semaglutide
-import requests
+from api_client import get_json
 BASE_URL = "https://clinicaltrials.gov/api/v2/studies"
 
 def fetch_trials(drug_name):
@@ -14,17 +14,9 @@ def fetch_trials(drug_name):
         "format": "json" # ei format e chai
     }
 
+    return get_json(BASE_URL, params = params) 
+
     #ebar response config
-
-    response = requests.get(
-        BASE_URL,
-        params = params,
-        timeout = 30 #timeout defined
-    )
-
-    response.raise_for_status()
-
-    return response.json()
 
 if __name__ == "__main__": # ektu name mangling lol
     data = fetch_trials("semaglutide")
